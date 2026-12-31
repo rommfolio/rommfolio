@@ -1,0 +1,148 @@
+{
+  "app-id": "io.github.rommfolio.rommfolio",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "command": "rommfolio",
+  "cleanup": [
+    "/include",
+    "/lib/pkgconfig",
+    "*.a",
+    "/share/gir-1.0",
+    "/share/man/man3"
+  ],
+  "finish-args": [
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--share=ipc",
+    "--device=dri",
+    "--device=input",
+    "--share=network"
+  ],
+  "modules": [
+    {
+      "name": "libevdev",
+      "buildsystem": "meson",
+      "config-opts": [
+        "-Dtests=disabled",
+        "-Dtools=disabled",
+        "-Ddocumentation=disabled"
+      ],
+      "sources": [
+        {
+          "type": "file",
+          "url": "https://www.freedesktop.org/software/libevdev/libevdev-1.13.4.tar.xz",
+          "sha256": "f00ab8d42ad8b905296fab67e13b871f1a424839331516642100f82ad88127cd"
+        },
+        {
+          "type": "shell",
+          "commands": [
+            "tar -xf libevdev-*.tar.xz --strip-components=1"
+          ]
+        }
+      ],
+      "post-install": [
+        "install -Dm644 $FLATPAK_BUILDER_BUILDDIR/COPYING /app/share/licenses/libevdev/COPYING",
+        "install -Dm644 -t /app/share/rommfolio/sources $FLATPAK_BUILDER_BUILDDIR/libevdev-*.tar.xz"
+      ]
+    },
+    {
+      "name": "libmanette",
+      "buildsystem": "meson",
+      "config-opts": [
+        "-Dgudev=disabled",
+        "-Ddemos=false",
+        "-Dbuild-tests=false",
+        "-Dvapi=false"
+      ],
+      "sources": [
+        {
+          "type": "file",
+          "url": "https://download.gnome.org/sources/libmanette/0.2/libmanette-0.2.9.tar.xz",
+          "sha256": "29366be5452f60a74c65fc64ffe2d74eddd4e6e6824c2cefa567a43bd92b688f"
+        },
+        {
+          "type": "shell",
+          "commands": [
+            "tar -xf libmanette-*.tar.xz --strip-components=1"
+          ]
+        }
+      ],
+      "post-install": [
+        "install -Dm644 $FLATPAK_BUILDER_BUILDDIR/COPYING /app/share/licenses/libmanette/COPYING",
+        "install -Dm644 -t /app/share/rommfolio/sources $FLATPAK_BUILDER_BUILDDIR/libmanette-*.tar.xz"
+      ]
+    },
+    {
+      "name": "python3-urllib3",
+      "buildsystem": "simple",
+      "build-commands": [
+        "python3 -m pip install --no-index --no-deps --prefix=/app urllib3-*.whl"
+      ],
+      "sources": [
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+          "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+        }
+      ]
+    },
+    {
+      "name": "rommfolio",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm644 LICENSE /app/share/licenses/rommfolio/LICENSE",
+        "install -d /app/share/rommfolio/sources",
+        "tar --owner=0 --group=0 --numeric-owner --mtime=@0 -czf /app/share/rommfolio/sources/rommfolio.tar.gz --exclude='__pycache__' --exclude='*.py[co]' --exclude='*.egg-info' LICENSE README.md CONTRIBUTING.md Makefile pyproject.toml src data docs packaging",
+        "python3 -m pip install --no-index --no-deps --no-build-isolation --prefix=/app ."
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "../../src",
+          "dest": "src",
+          "skip": [
+            "__pycache__",
+            "*.py[co]",
+            "*.egg-info"
+          ]
+        },
+        {
+          "type": "dir",
+          "path": "../../data",
+          "dest": "data"
+        },
+        {
+          "type": "dir",
+          "path": "../../docs",
+          "dest": "docs"
+        },
+        {
+          "type": "file",
+          "path": "../../pyproject.toml"
+        },
+        {
+          "type": "file",
+          "path": "../../README.md"
+        },
+        {
+          "type": "file",
+          "path": "../../CONTRIBUTING.md"
+        },
+        {
+          "type": "file",
+          "path": "../../Makefile"
+        },
+        {
+          "type": "file",
+          "path": "../../LICENSE"
+        },
+        {
+          "type": "file",
+          "path": "io.github.rommfolio.rommfolio.json",
+          "dest": "packaging/flatpak"
+        }
+      ]
+    }
+  ]
+}

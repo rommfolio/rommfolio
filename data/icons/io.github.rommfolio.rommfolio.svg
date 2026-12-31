@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <g id="half">
+    <path fill="#246fc5" d="M62 89 C52 78 32 74 18 84 C11 89 6 83 9 72 L20 36 Q24 24 36 24 C48 24 58 30 61 36 Q62 38 62 41Z"/>
+  </g>
+  <use xlink:href="#half" transform="translate(128 0) scale(-1 1)"/>
+  <path fill="#3584e4" d="M16 90 C31 79 52 82 64 96 C76 82 97 79 112 90 V101 Q112 105 108 103 C93 95 78 96 66 107 Q64 109 62 107 C50 96 35 95 20 103 Q16 105 16 101Z"/>
+  <g fill="white">
+    <rect x="36" y="44" width="8" height="22" rx="3"/>
+    <rect x="29" y="51" width="22" height="8" rx="3"/>
+    <circle cx="88" cy="48" r="4"/>
+    <circle cx="88" cy="62" r="4"/>
+    <circle cx="81" cy="55" r="4"/>
+    <circle cx="95" cy="55" r="4"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.rommfolio.rommfolio</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Rommfolio</name>
+  <summary>Browse your RomM collection and manage local games</summary>
+  <description>
+    <p>Rommfolio is a native Linux desktop client for RomM. Browse your collection,
+    discover games and choose what to keep on disk while using your existing
+    emulators and frontend.</p>
+    <p>Designed for large collections, Rommfolio keeps a local catalogue so you
+    can search and browse even when your server is offline.</p>
+    <ul>
+      <li>Browse with a controller, keyboard or mouse.</li>
+      <li>Filter by genre, region, player count and estimated completion time.</li>
+      <li>Verify and import games you already have without downloading them again.</li>
+      <li>Download complete games and preserve multi-disc folder structures.</li>
+      <li>Use artwork and metadata from RomM in ES-DE.</li>
+      <li>Remove local games without deleting saves or changing your server library.</li>
+    </ul>
+    <p>Rommfolio requires a RomM server.</p>
+  </description>
+  <developer id="io.github.rommfolio">
+    <name>Rommfolio contributors</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Browse all games by platform</caption>
+      <image type="source" width="2100" height="1500">https://raw.githubusercontent.com/rommfolio/rommfolio/main/.github/images/appstream-grid.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Compare platforms and file sizes in list view</caption>
+      <image type="source" width="2948" height="1620">https://raw.githubusercontent.com/rommfolio/rommfolio/main/.github/images/appstream-list.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.1.0" date="2026-12-31">
+      <description>
+        <p>First public release for Linux and RomM 5.5.</p>
+        <ul>
+          <li>Browse and filter your synced collection offline.</li>
+          <li>Download games or import verified copies from your ROM folder.</li>
+          <li>Update artwork and gamelists for ES-DE.</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>gamepad</control>
+  </supports>
+  <url type="bugtracker">https://github.com/rommfolio/rommfolio/issues</url>
+  <url type="help">https://github.com/rommfolio/rommfolio/blob/main/docs/usage.md</url>
+  <url type="homepage">https://rommfolio.github.io/</url>
+  <url type="vcs-browser">https://github.com/rommfolio/rommfolio</url>
+  <launchable type="desktop-id">io.github.rommfolio.rommfolio.desktop</launchable>
+  <provides>
+    <binary>rommfolio</binary>
+  </provides>
+  <categories>
+    <category>Game</category>
+  </categories>
+</component>

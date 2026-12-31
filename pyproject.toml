@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rommfolio"
+version = "0.1.0"
+description = "A native Linux desktop client for browsing RomM collections and managing local games."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["PyGObject>=3.46", "urllib3>=2.3,<3"]
+keywords = ["romm", "linux", "gtk4", "libadwaita", "rom-manager", "es-de"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Games/Entertainment",
+]
+
+[project.urls]
+Homepage = "https://rommfolio.github.io/"
+Repository = "https://github.com/rommfolio/rommfolio"
+Issues = "https://github.com/rommfolio/rommfolio/issues"
+Documentation = "https://github.com/rommfolio/rommfolio/blob/main/docs/usage.md"
+
+[project.gui-scripts]
+rommfolio = "rommfolio.application:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["--strict-markers", "--strict-config"]
+# PyGObject checks the asyncio policy on every GLib event-loop iteration.
+# TODO: Remove this filter once the GNOME SDK ships the upstream PyGObject fix.
+filterwarnings = [
+    "ignore:^'asyncio\\.(AbstractEventLoopPolicy|get_event_loop_policy)' is deprecated and slated for removal in Python 3\\.16$:DeprecationWarning:^gi\\.events$",
+]
+markers = ["gtk: GNOME SDK GTK tests (run with tests/run_wayland.py)"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"rommfolio.ui" = ["*.svg"]
+
+[tool.setuptools.data-files]
+"share/applications" = ["data/io.github.rommfolio.rommfolio.desktop"]
+"share/metainfo" = ["data/io.github.rommfolio.rommfolio.metainfo.xml"]
+"share/icons/hicolor/512x512/apps" = ["data/icons/io.github.rommfolio.rommfolio.png"]
+"share/icons/hicolor/scalable/apps" = ["data/icons/io.github.rommfolio.rommfolio.svg"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# GI namespace versions must be selected before importing their bindings.
+"src/rommfolio/ui/gtk.py" = ["E402"]
+"src/rommfolio/controller.py" = ["E402"]

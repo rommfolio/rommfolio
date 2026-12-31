@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement to Rommfolio.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security issue?** [Report it privately](https://github.com/rommfolio/rommfolio/security/policy) instead.
+        This issue is public. Redact tokens, server addresses, personal paths and library details
+        from text, logs and screenshots. Never attach config.json.
+  - type: textarea
+    attributes:
+      label: Use case
+      description: What are you trying to do, and how does the current workflow get in the way?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Suggested change
+      description: What would help? Include any alternatives you’ve tried.

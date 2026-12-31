@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a problem with Rommfolio.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security issue?** [Report it privately](https://github.com/rommfolio/rommfolio/security/policy) instead.
+        This issue is public. Redact tokens, server addresses, personal paths and library details
+        from text, logs and screenshots. Never attach config.json.
+  - type: textarea
+    attributes:
+      label: Environment
+      description: Include Rommfolio version or commit, installation method, RomM version, Linux distribution, desktop and Wayland or X11.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this with test data? Mention any relevant folder layout or input device.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual result
+      description: Include any errors and unexpected changes to local files.
+    validations:
+      required: true

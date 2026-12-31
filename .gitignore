@@ -1,0 +1,51 @@
+# Local tools, credentials and notes
+.agents/
+.aws/
+.codex/
+.ssh/
+.cache/
+.env
+.env.*
+!.env.example
+/dev/.local/
+/dev/.mock-library/
+/dev/.private-library/
+/dev/.private/
+*.key
+*.pem
+/config.json
+/destinations.json
+/platform-folders.json
+/inventory.sqlite3*
+
+# Python environments, caches and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python and Flatpak builds
+/build/
+/dist/
+.eggs/
+*.egg
+*.egg-info
+*.whl
+/.flatpak-builder/
+*.flatpak
+
+# Editor and desktop state
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+.DS_Store
+*.log

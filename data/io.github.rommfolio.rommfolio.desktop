@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rommfolio
+Comment=Browse your RomM collection and manage local games
+Exec=rommfolio
+Icon=io.github.rommfolio.rommfolio
+Terminal=false
+Categories=Game;
+Keywords=RomM;ROM;Library;Controller;Retro Gaming;Emulation;ES-DE;
+StartupNotify=true
