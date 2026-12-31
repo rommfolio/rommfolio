@@ -3,6 +3,22 @@
 Publish a standalone Flatpak on GitHub Releases. Users update Rommfolio by
 installing a newer bundle. Flatpak updates the shared GNOME runtime separately.
 
+## Versioning
+
+Use `MAJOR.MINOR.PATCH` for the app and `vMAJOR.MINOR.PATCH` for Git tags.
+Stay on `0.x` until we can commit to long-term compatibility. A `0.x` release
+is a regular public release unless explicitly marked as a pre-release.
+
+- **Patch** (e.g. `0.1.1`): compatible bug fixes, security fixes and maintenance.
+- **Minor** (e.g. `0.2.0`): new features or significant improvements. Before
+  1.0, reserve breaking changes for minor releases and explain their impact
+  and any required user action in the release notes.
+- **Major** (after 1.0): incompatible changes to settings, inventory, library
+  layouts, ES-DE integration, supported RomM versions or documented commands.
+
+Never move a published tag or replace its bundle. Ship corrections under a
+new version.
+
 ## Release checklist
 
 Record the date, architecture, runtime and SDK commits, dependency decisions
