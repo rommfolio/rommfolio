@@ -282,7 +282,10 @@ class GtkFolderTests(GtkWindowFixture, unittest.TestCase):
                 self.GLib.idle_add(tick.set)
                 self.wait_for(tick.is_set, "responsive GTK during locked folder switch")
                 self.assertEqual(window.view, self.View.LOADING)
-            self.wait_for(lambda: panel.folder_path.get_text() == "/host/new", "new folder inspection")
+            # Reloading Preferences starts another inspection after the initial switch.
+            self.wait_for(lambda: not window.tasks.pending("settings")
+                          and not window.tasks.pending("folder-info")
+                          and panel.folder_path.get_text() == "/host/new", "new folder inspection")
             self.assertNotIn(get_ident(), threads)
             self.assertTrue(old_workers[0].is_alive())
             release.set()

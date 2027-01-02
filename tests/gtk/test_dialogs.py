@@ -324,6 +324,12 @@ class GtkDialogTests(GtkWindowFixture, unittest.TestCase):
         from rommfolio.ui.gtk import Gtk
 
         problems, rom = self.open_problem("modified")
+
+        def launch_finished():
+            # Both failures refresh the inventory after clearing the busy flag.
+            return not problems.busy and not any(self.window.tasks.pending(key) for key in (
+                "library-problems", "platform-counts", "problem-folder"))
+
         with patch.object(Gtk.FileLauncher, "new") as new:
             launcher = new.return_value
             problems.folder.emit("clicked")
@@ -331,12 +337,12 @@ class GtkDialogTests(GtkWindowFixture, unittest.TestCase):
             launcher.launch_finish.side_effect = self.GLib.Error.new_literal(
                 Gtk.DialogError.quark(), "No handler", Gtk.DialogError.FAILED)
             launcher.launch.call_args.args[-1](launcher, None)
-            self.wait_for(lambda: not problems.busy, "failed launch")
+            self.wait_for(launch_finished, "inventory refresh after failed launch")
             self.assertIn("No handler", problems.notice.get_text())
 
             rom.parent.rmdir()
             problems.folder.emit("clicked")
-            self.wait_for(lambda: not problems.busy, "missing folder")
+            self.wait_for(launch_finished, "inventory refresh after missing folder")
             new.assert_called_once()
             self.assertIn("Opening folder", problems.notice.get_text())
 

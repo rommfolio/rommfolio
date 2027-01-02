@@ -196,9 +196,8 @@ class GtkSettingsTests(GtkWindowFixture, unittest.TestCase):
                       and scroll.get_vscrollbar().get_mapped(), "narrow setup")
         assert panel.screenshot_cache.value == 0
         assert panel.retention_spin.get_value() == 17
-        # The breakpoint bin unmaps the form during its first transition.
-        self.wait_for(lambda: panel.es_de_button.get_mapped() and panel.es_de_button.get_width() > 0,
-                      "mapped folder actions")
+        # The breakpoint bin can defer focus until the next frame even when mapped.
+        self.wait_for_layout(panel.es_de_button, "compact folder actions")
         assert not scroll.get_overlay_scrolling()
         assert scroll.get_parent().get_ancestor(Gtk.ScrolledWindow) is None
         self.check_frontend_focus(panel)
