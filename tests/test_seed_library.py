@@ -202,6 +202,9 @@ def test_private_esde_set_publishes_only_matching_local_inputs(seed, tmp_path):
         path.mkdir(parents=True)
     (folder / "Launch.m3u").write_text("Disc.chd")
     (folder / "Disc.chd").write_bytes(b"test")
+    screenshots = covers.parent / "screenshots"
+    (screenshots / "Set").mkdir(parents=True)
+    (screenshots / "Set/Launch.png").write_bytes(b"nested")
     (covers / "Launch.jpg").write_bytes(b"cover")
     (covers / "Unrelated.png").write_bytes(b"other")
     original = """<gameList><game><path>./Set/Launch.m3u</path><name>Example</name>
@@ -210,18 +213,44 @@ def test_private_esde_set_publishes_only_matching_local_inputs(seed, tmp_path):
     xml.write_text(original)
     entries, _ = seed.inputs(root)
     sidecars, expected = seed.private_sidecars(root, entries, tmp_path)
-    assert expected[Path("psx/Set")][1] == {"covers"}
+    assert expected[Path("psx/Set")][1] == {"covers", "screenshots"}
     seed.stage(root, entries, ["docker", "compose"], sidecars)
     target = tmp_path / "library/roms/psx"
     assert (target / "covers/Set.jpg").read_bytes() == b"cover"
+    assert (target / "screenshots/Set.png").read_bytes() == b"nested"
     assert not (target / "covers/Unrelated.png").exists()
     assert (target / "Set/Launch.m3u").read_text() == "Disc.chd"
     assert (target / "gamelist.xml").read_text() == (
         "<gameList><game><path>./Set</path><name>Example</name></game></gameList>")
     assert xml.read_text() == original
+    (screenshots / "Launch.jpg").write_bytes(b"duplicate")
+    with pytest.raises(SystemExit, match="Linked or ambiguous"):
+        seed.private_sidecars(root, entries, tmp_path)
+    (screenshots / "Launch.jpg").unlink()
+    (screenshots / "Set").rename(screenshots / "Elsewhere")
+    (screenshots / "Set").symlink_to(screenshots / "Elsewhere")
+    with pytest.raises(SystemExit, match="Linked media directory"):
+        seed.private_sidecars(root, entries, tmp_path)
+    (screenshots / "Set").unlink()
     (covers / "Launch.png").symlink_to(xml)
     with pytest.raises(SystemExit, match="Linked or ambiguous"):
         seed.private_sidecars(root, entries, tmp_path)
     xml.write_text(original.replace("./Set/Launch.m3u", "../Launch.m3u"))
     with pytest.raises(SystemExit, match="Invalid launch path"):
         seed.private_sidecars(root, entries, tmp_path)
+
+
+def test_private_media_folder_named_after_launcher_is_not_an_asset(seed, tmp_path):
+    root = tmp_path / "input"
+    playlist = root / "roms/psx/Set/Set.m3u"
+    xml = root / "gamelists/psx/gamelist.xml"
+    cover = root / "downloaded_media/psx/covers/Set/Set.png"
+    for path in (playlist, xml, cover):
+        path.parent.mkdir(parents=True)
+    playlist.write_text("Disc.chd")
+    playlist.with_name("Disc.chd").write_bytes(b"test")
+    xml.write_text("<gameList><game><path>./Set/Set.m3u</path></game></gameList>")
+    cover.write_bytes(b"nested")
+    entries, _ = seed.inputs(root)
+    sidecars, _ = seed.private_sidecars(root, entries, tmp_path)
+    assert sidecars[Path("psx/covers/Set.png")] == cover
