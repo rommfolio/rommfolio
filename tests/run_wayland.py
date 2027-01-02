@@ -172,8 +172,8 @@ def launch(stack, argv, env):
     return process
 
 
-def wait_socket(process, address):
-    deadline = monotonic() + 10
+def wait_socket(process, address, *, timeout=10):
+    deadline = monotonic() + timeout
     while process.poll() is None and monotonic() < deadline:
         if address.is_socket():
             return
@@ -228,7 +228,8 @@ def run(directory, args):
             "--virtual-monitor", "1920x1080" if capture else "1600x1000",
             "--wayland-display", "wayland-test",
         ], env)
-        wait_socket(display, root / "wayland-test")
+        # Cold software rendering on hosted runners can take over ten seconds.
+        wait_socket(display, root / "wayland-test", timeout=30)
         tests = launch(stack, argv, child)
         while tests.poll() is None:
             if bus.poll() is not None or display.poll() is not None:

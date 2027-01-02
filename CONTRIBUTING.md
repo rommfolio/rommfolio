@@ -93,12 +93,17 @@ make test        # Full suite in the GNOME SDK
 make verify      # Lint and the SDK suite, without building or installing the app
 ```
 
-[CI](.github/workflows/ci.yml) runs Ruff and the full checkout suite on
-separate runners for pull requests targeting `main`, pushes to `main` and
-manual runs. The automated tests job runs `make check` and `make test`
-with the manifest's GNOME SDK, including unittest cases and headless Wayland
-GTK tests. Before approving a fork run, review changes to the workflow and
-the code it runs, including the Makefile and tests.
+[CI](.github/workflows/ci.yml) runs three independent jobs on pull requests
+targeting `main`, pushes to `main` and manual runs:
+
+- **Ruff:** `make lint`.
+- **Automated tests:** `make check` and `make test` with the manifest's GNOME
+  SDK, including unittest cases and headless Wayland GTK tests.
+- **Packaged Flatpak:** `make build && make smoke` builds and installs the app,
+  then checks file access, first launch and fullscreen on headless Wayland.
+
+Before approving a fork run, review changes to the workflow and the code it
+runs, including the Makefile, Flatpak manifest and tests.
 
 Pass pytest arguments with `ARGS` for focused tests during development:
 
