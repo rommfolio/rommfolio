@@ -163,14 +163,11 @@ class GtkRecoveryTests(GtkWindowFixture, unittest.TestCase):
         window.hidden_platforms = set()
         window.platform_settings.show()
         row = window.settings_view.rescan_button
-        self.wait_for(lambda: row.get_sensitive() and row.get_width() > 0, "available rescan")
+        self.wait_for(row.is_sensitive, "available rescan")
+        self.wait_for_layout(row, "rescan row in the open dialog")
         with patch.object(window.folder_settings, "_confirm_rescan") as confirm:
-            def hover_rescan():
-                # The dialog can still be moving into place after its first allocation.
-                self.hover(row)
-                return row.get_state_flags() & Gtk.StateFlags.PRELIGHT
-
-            self.wait_for(hover_rescan, "rescan hover")
+            self.hover(row)
+            self.wait_for(lambda: row.get_state_flags() & Gtk.StateFlags.PRELIGHT, "rescan hover")
             self.send_input("click")
             self.wait_for(lambda: confirm.called, "mouse rescan")
             confirm.assert_called_once()

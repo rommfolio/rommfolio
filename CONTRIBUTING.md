@@ -138,6 +138,8 @@ user data. Test failure and recovery paths as well as successful changes.
 - Wait for observable state, not fixed delays. Let recovery and problem queries
   finish before switching fixture libraries. After prepending rows, wait for
   scroll anchoring, not just tile binding.
+- Use `wait_for_layout` before sending input across dialog or breakpoint
+  transitions. A mapped widget can still be moving or deferring focus.
 
 ## Further documentation
 

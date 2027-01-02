@@ -133,6 +133,28 @@ class GtkWindowFixture(GtkWidgetFixture):
         self.wait_for(lambda: (window.get_width(), window.get_height()) == (width, height),
                       f"window allocation at {width}×{height}")
 
+    def wait_for_layout(self, widget, description):
+        """Wait for matching bounds across frames, not just the first allocation."""
+        clock = self.window.get_frame_clock()
+        frame = bounds = None
+
+        def settled():
+            nonlocal frame, bounds
+            if not widget.get_mapped() or not widget.get_width():
+                bounds = None
+                return False
+            if frame == clock.get_frame_counter():
+                return False
+            frame = clock.get_frame_counter()
+            previous = bounds
+            _, bounds = widget.compute_bounds(self.window)
+            if previous is not None and bounds.equal(previous):
+                return True
+            widget.queue_draw()
+            return False
+
+        self.wait_for(settled, description)
+
     def send_input(self, command):
         if "ROMMFOLIO_TEST_INPUT" not in os.environ:
             self.skipTest("Real Wayland input requires tests/run_wayland.py")
