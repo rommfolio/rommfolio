@@ -16,13 +16,29 @@ ES-DE collection.
 - Recreate the [Python environment](../CONTRIBUTING.md#host-python) and follow
   the [Flatpak setup](../CONTRIBUTING.md#flatpak-development) rather than
   copying `.venv/` or build caches. You can regenerate the [mock library](#mock-library).
-- Keep original [private library](#private-development-library) inputs outside
-  the checkout. Mount them read-only at `dev/.private-library/`, not via a
-  symlink. Back up any test saves you want to keep before retiring the old checkout.
-- Docker and Podman volumes can outlive a checkout. Keep existing projects
-  with their original checkout and credentials. Don't copy `dev/.env`,
-  `dev/.local/` or `dev/.private/` into a fresh setup. If containers or volumes
-  already exist, review [restart and reset](#restart-and-reset) before seeding.
+- Keep existing projects with their original checkout and credentials.
+  Docker and Podman containers and volumes can outlive a checkout, even if
+  the new checkout uses the same path. For reuse, see [restart and reset](#restart-and-reset).
+
+### Replacing an old checkout
+
+1. Quit the test clients and frontend. Back up `dev/.local/flatpak/` and
+   `dev/.private/.local/flatpak/` if present, including emulator saves and
+   frontend settings. Preserve any server-only data, both library inputs,
+   `dev/.private/screenshots.toml` and `dev/.private/platform-icons/`.
+   Verify the backups outside the checkout before removing anything.
+2. Check `docker ps -a` and `docker volume ls` and the Podman equivalents
+   for engines you've used. Match the Compose project labels, working
+   directories and volume mounts to the old test stacks. To retire them,
+   use the original engine and checkout: follow [clean reset](#clean-reset)
+   for `rommfolio-dev` and use `python3 dev/private.py reset` for
+   `rommfolio-private` (add `--podman` for Podman). Stop before restarting.
+   Both resets delete server data but leave the old setup files in place.
+3. Start in the new checkout without copying `dev/.env`, `dev/.local/` or
+   the whole `dev/.private/` tree. Restore the mock inputs and, after private
+   setup, the optional screenshot settings and icons. Use first-time setup
+   for each project to generate fresh credentials. Never reconnect an old
+   inventory to a new database.
 
 ## Optional local RomM 5.5 server
 
@@ -63,7 +79,8 @@ test certificate only within test processes, never system-wide.
 
 ### Mock library
 
-After account setup, seed **once** from `dev/`:
+After account setup, seed **once** from `dev/`. Skip the generator if
+you retained the complete mock library:
 
 ```sh
 python3 mock_library.py             # Fills missing fixtures without rewriting unchanged files
@@ -74,6 +91,10 @@ python3 setup.py baseline             # Record IDs, names and playable media has
 The ignored `.mock-library/` survives resets. Of 23 entries, only **Dot East**
 and **Dot West** are playable (NES, D-pad, no battery saves). Seeding enables
 additional media types and scans the local gamelist for **Dot East**.
+
+From `dev/`, run [`python3 setup.py verify --live`](#restart-and-reset), then
+`docker compose stop` and repeat verification to check restart and cleanup.
+For Podman, use `--podman` on both verification runs and `podman-compose stop`.
 
 ### Custom library
 
@@ -95,19 +116,33 @@ and fill missing covers. Removing inputs doesn't remove server copies.
 
 Use the [local server prerequisites](#optional-local-romm-55-server).
 Stop the mock server first: both projects use loopback port 8443.
-Mount a dedicated host folder **read-only**
-at `dev/.private-library/` with these ES-DE inputs:
+Keep the originals outside the checkout. Bind-mount a dedicated host folder
+**read-only** over an empty directory (not a symlink). For example, on Linux:
+
+```sh
+mkdir -p dev/.private-library
+sudo mount -o bind,ro /path/to/inputs "$PWD/dev/.private-library"
+findmnt --mountpoint dev/.private-library --output TARGET,VFS-OPTIONS
+```
+
+Confirm the exact mount point shows `ro` before seeding. Repeat after a
+reboot if the mount isn't persistent. The input folder must contain:
 
 - `roms/<system>/<file>` or `roms/<system>/<set>/` with relative disc references.
 - `gamelists/<system>/gamelist.xml` with one relative launch path per game,
   including the playlist inside a multi-disc set.
 - `downloaded_media/<system>/<type>/<launcher stem>.<extension>`, e.g.
   `downloaded_media/psx/covers/Example.png` for `./Example/Example.m3u`.
-  This is the flat seed input. [Installed ES-DE media](../docs/usage.md#es-de-gamelists)
-  mirrors the launcher's subdirectories.
+  The [nested ES-DE layout](../docs/usage.md#es-de-gamelists) also works, e.g.
+  `downloaded_media/psx/covers/Example/Example.png`. Supply only one file
+  per launcher and media type across both layouts.
 
 Use regular files, not symlinks. Keep private inputs, logs and raw captures out
-of Git. From the checkout root:
+of Git. Check free space on the container engine's storage filesystem, not
+just the checkout. Seeding stages the full input in the server volume before
+comparing it with existing files, even on a retry.
+
+From the checkout root:
 
 ```sh
 . .venv/bin/activate
@@ -125,6 +160,9 @@ gamelist metadata, then verifies manifests, titles, descriptions and media.
 Later runs resume without reseeding. Credentials and isolated client homes
 live under `dev/.private/.local/`. The project’s Compose secrets are in
 `dev/.private/.env`. Keep the entire `dev/.private/` directory private.
+
+For a server-only check, omit both client commands. Run `up`, `stop`,
+`up`, then `stop` to verify authenticated reads across a restart.
 
 To rebuild from changed inputs, quit both clients and run
 `python3 dev/private.py reset`, then `python3 dev/private.py up`. Reset deletes

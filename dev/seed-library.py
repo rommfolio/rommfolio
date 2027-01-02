@@ -6,6 +6,7 @@ import subprocess
 import tarfile
 import xml.etree.ElementTree as ET
 from collections import Counter
+from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -126,21 +127,23 @@ def private_sidecars(root, entries, scratch):
                     ET.SubElement(row, field).text = value
             expected[key] = (row, set())
             stem = launch.name if directory else launch.stem
-            if stem in stems:
+            if Path(stem) in stems:
                 raise SystemExit(f"Ambiguous media stem in {system}")
-            stems[stem] = key
+            # Accept flat exports and ES-DE's launcher-relative media layout.
+            stems[Path(stem)] = stems[launch.parent / stem] = key
         xml = scratch / f"{system}.xml"
         ET.ElementTree(output).write(xml, encoding="utf-8")
         sidecars[Path(system, "gamelist.xml")] = xml
-        for kind in ("covers", *mock_library.MEDIA):
-            folder = media / system / kind
+        parents = {path.parent for path in stems}
+        for kind, parent in product(("covers", *mock_library.MEDIA), parents):
+            folder = media / system / kind / parent
             if folder.resolve() != folder:
                 raise SystemExit(f"Linked media directory in {system}")
             if not folder.is_dir():
                 continue
             for asset in folder.iterdir():
-                key = stems.get(asset.stem)
-                if key is None:
+                key = stems.get(parent / asset.stem)
+                if key is None or (not asset.is_symlink() and asset.is_dir()):
                     continue
                 if asset.is_symlink() or not asset.is_file() or kind in expected[key][1]:
                     raise SystemExit(f"Linked or ambiguous {kind} in {system}")
