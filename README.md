@@ -1,8 +1,22 @@
-# Rommfolio
+<h1 align="center">
+  <img src="data/icons/io.github.rommfolio.rommfolio.png" width="128" height="128" alt=""><br>
+  Rommfolio
+</h1>
 
-**The missing link between RomM and your Linux desktop.**
+<p align="center">
+  <strong>The missing link between RomM and your Linux desktop.</strong>
+</p>
 
-[Website](https://rommfolio.github.io/) · [Download](https://github.com/rommfolio/rommfolio/releases/latest) · [Documentation](docs/usage.md) · [Report a bug](https://github.com/rommfolio/rommfolio/issues)
+<p align="center">
+  <a href="https://github.com/rommfolio/rommfolio/actions/workflows/ci.yml"><img src="https://github.com/rommfolio/rommfolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main"></a>
+</p>
+
+<p align="center">
+  <a href="https://rommfolio.github.io/">Website</a> ·
+  <a href="https://github.com/rommfolio/rommfolio/releases/latest">Download</a> ·
+  <a href="docs/usage.md">Documentation</a> ·
+  <a href="https://github.com/rommfolio/rommfolio/issues">Report a bug</a>
+</p>
 
 Rommfolio is a native Linux desktop client for browsing your [RomM](https://romm.app/) collection and managing local games. Choose what to keep on disk with a controller or your keyboard and mouse.
 
@@ -18,9 +32,16 @@ Rommfolio does not provide games. Games come exclusively from your own RomM serv
 - **Verified downloads and imports.** Point Rommfolio at your ROM folder to import verified matches without reorganizing or downloading them again. For new downloads, Rommfolio checks file sizes and available server checksums and preserves multi-disc folder structures.
 - **Local library management.** Sync reports server changes without replacing or deleting local games. You can check for missing or modified files, recover interrupted operations and free up space without disturbing saves or unrelated files.
 
-![Rommfolio Grid view](.github/images/grid.png)
-
-![Rommfolio List view](.github/images/list.png)
+<table>
+  <tr>
+    <th width="50%">Grid View</th>
+    <th width="50%">List View</th>
+  </tr>
+  <tr>
+    <td><a href=".github/images/grid.png"><img src=".github/images/grid.png" alt="Games arranged in a grid of covers" width="100%"></a></td>
+    <td><a href=".github/images/list.png"><img src=".github/images/list.png" alt="Games displayed in a list with metadata" width="100%"></a></td>
+  </tr>
+</table>
 
 ## Why Rommfolio?
 
