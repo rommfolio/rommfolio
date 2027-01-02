@@ -93,6 +93,10 @@ make test        # Full suite in the GNOME SDK
 make verify      # Lint and the SDK suite, without building or installing the app
 ```
 
+[CI](.github/workflows/ci.yml) runs `make lint` on pull requests targeting
+`main`, pushes to `main` and manual runs. Before approving a fork run,
+review changes to the workflow and the code it runs, including the Makefile.
+
 Pass pytest arguments with `ARGS` for focused tests during development:
 
 ```sh
