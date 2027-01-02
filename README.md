@@ -1,15 +1,27 @@
-# Rommfolio
+<h1 align="center">
+  <img src="data/icons/io.github.rommfolio.rommfolio.png" width="128" height="128" alt=""><br>
+  Rommfolio
+</h1>
 
-**The missing link between RomM and your Linux desktop.**
+<p align="center">
+  <strong>The missing link between RomM and your Linux desktop.</strong>
+</p>
 
-[Website](https://rommfolio.github.io/) · [Download](https://github.com/rommfolio/rommfolio/releases/latest) · [Documentation](docs/usage.md) · [Report a bug](https://github.com/rommfolio/rommfolio/issues)
+<p align="center">
+  <a href="https://github.com/rommfolio/rommfolio/actions/workflows/ci.yml"><img src="https://github.com/rommfolio/rommfolio/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status on main"></a>
+</p>
 
-Rommfolio is a native Linux desktop client for browsing your [RomM](https://romm.app/) collection and managing local games. Choose what to keep on disk with a controller or your keyboard and mouse.
+<p align="center">
+  <a href="https://rommfolio.github.io/">Website</a> ·
+  <a href="https://github.com/rommfolio/rommfolio/releases/latest">Download</a> ·
+  <a href="docs/usage.md">Documentation</a> ·
+  <a href="https://github.com/rommfolio/rommfolio/issues">Report a bug</a>
+</p>
 
-Rommfolio does not provide games. Games come exclusively from your own RomM server.
+Rommfolio is a native Linux desktop client for browsing your [RomM](https://romm.app/) collection and managing local games.
 
 > [!NOTE]
-> Rommfolio is in early development. While it’s designed to protect your existing files, we recommend backing up important data before managing your library with Rommfolio.
+> Rommfolio is in early development. While particular care has been given to protecting your existing files, we recommend backing up any important local data before managing your library with Rommfolio.
 
 - **Flexible folder layouts.** Map RomM platforms to your own folder names. Optional ES-DE integration brings over artwork and metadata without a second round of scraping.
 - **Built for large libraries.** Designed for collections of 10,000 games and beyond, Rommfolio searches and filters your synced catalogue locally, even offline.
@@ -18,9 +30,16 @@ Rommfolio does not provide games. Games come exclusively from your own RomM serv
 - **Verified downloads and imports.** Point Rommfolio at your ROM folder to import verified matches without reorganizing or downloading them again. For new downloads, Rommfolio checks file sizes and available server checksums and preserves multi-disc folder structures.
 - **Local library management.** Sync reports server changes without replacing or deleting local games. You can check for missing or modified files, recover interrupted operations and free up space without disturbing saves or unrelated files.
 
-![Rommfolio Grid view](.github/images/grid.png)
-
-![Rommfolio List view](.github/images/list.png)
+<table>
+  <tr>
+    <th width="50%">Grid View</th>
+    <th width="50%">List View</th>
+  </tr>
+  <tr>
+    <td><a href=".github/images/grid.png"><img src=".github/images/grid.png" alt="Games arranged in a grid of covers" width="100%"></a></td>
+    <td><a href=".github/images/list.png"><img src=".github/images/list.png" alt="Games displayed in a list with metadata" width="100%"></a></td>
+  </tr>
+</table>
 
 ## Why Rommfolio?
 
@@ -80,14 +99,14 @@ Bug reports, suggestions and contributions are welcome. See the [contributor gui
 
 ## Credits
 
-Thanks to **Kenney** for the controller button icons and **Jakub Steiner** for the filter icon. See the [artwork credits](docs/credits.md).
+Thank you to **Kenney** for the controller button icons and **Jakub Steiner** for the filter icon. See [docs/credits.md](docs/credits.md).
 
 ## License
 
-Rommfolio is free and open-source software licensed under the [GNU General Public License v3.0 or later](LICENSE).
-
-See [third-party licenses and source archives](docs/releasing.md#third-party-licenses-and-source-archives) for the components bundled in the Flatpak.
+Licensed under the [GNU General Public License v3.0 or later](LICENSE).
 
 ---
 
 Rommfolio is an independent project and is not affiliated with [RomM](https://romm.app/).
+
+Rommfolio does not provide games. Games come exclusively from your own RomM server.
